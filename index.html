@@ -1,1 +1,177 @@
 
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>B3 AI TRADER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif;padding:18px}
+.container{max-width:600px;margin:auto}
+header{text-align:center;padding:22px 10px}
+h1{font-size:27px;letter-spacing:2px;margin:0;color:#fff}
+h1 span{color:#e0b34f}
+.subtitle{color:#888;font-size:12px;margin-top:9px}
+.card{background:#151515;border:1px solid #292929;border-radius:15px;padding:18px;margin-bottom:16px}
+h2{font-size:15px;margin:0 0 16px;color:#e0b34f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin-bottom:13px}
+label{display:block;color:#aaa;font-size:12px;margin-bottom:7px}
+input{width:100%;background:#090909;border:1px solid #353535;border-radius:9px;padding:13px;color:white;font-size:16px;outline:none}
+input:focus{border-color:#e0b34f}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:#e0b34f;color:#111;font-weight:bold;font-size:15px;cursor:pointer}
+.result{text-align:center;padding:23px 10px}
+.signal{font-size:28px;font-weight:bold;margin:10px 0}
+.wait{color:#e0b34f}
+.buy{color:#36d98a}
+.sell{color:#ff6262}
+.explanation{font-size:13px;color:#aaa;line-height:1.6;margin-top:12px}
+.notice{font-size:11px;color:#888;line-height:1.5;text-align:center;padding:8px}
+.status{font-size:12px;color:#888;margin-top:10px}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>B3 <span>AI</span> TRADER</h1>
+<div class="subtitle">ASSISTENTE DE ANÁLISE • MINI ÍNDICE WIN • 5 MIN</div>
+</header>
+
+<div class="card">
+<h2>01 — DADOS DO MERCADO</h2>
+<div class="field">
+<label>Preço atual / fechamento do candle</label>
+<input id="preco" type="number" step="any" placeholder="Ex.: 135000">
+</div>
+<div class="grid">
+<div class="field">
+<label>Média móvel 9</label>
+<input id="mm9" type="number" step="any" placeholder="MM9">
+</div>
+<div class="field">
+<label>Média móvel 30</label>
+<input id="mm30" type="number" step="any" placeholder="MM30">
+</div>
+<div class="field">
+<label>Média móvel 200</label>
+<input id="mm200" type="number" step="any" placeholder="MM200">
+</div>
+<div class="field">
+<label>VWAP</label>
+<input id="vwap" type="number" step="any" placeholder="VWAP">
+</div>
+<div class="field">
+<label>RSI / IFR (14)</label>
+<input id="rsi" type="number" step="any" min="0" max="100" placeholder="Ex.: 55">
+</div>
+<div class="field">
+<label>Volume do candle</label>
+<input id="volume" type="number" step="any" min="0" placeholder="Volume atual">
+</div>
+</div>
+<div class="field">
+<label>Volume médio de referência</label>
+<input id="volmedio" type="number" step="any" min="0" placeholder="Volume médio">
+</div>
+<button onclick="analisar()">ANALISAR MERCADO</button>
+</div>
+
+<div class="card result">
+<h2>02 — SINAL DO MERCADO</h2>
+<div id="sinal" class="signal wait">AGUARDAR</div>
+<div id="explicacao" class="explanation">
+Preencha os indicadores e toque em analisar para verificar as condições.
+</div>
+<div id="horario" class="status"></div>
+</div>
+
+<div class="card">
+<h2>03 — CONFIGURAÇÃO DE RISCO</h2>
+<div class="grid">
+<div>
+<label>Stop planejado</label>
+<strong>250 pontos</strong>
+</div>
+<div>
+<label>Alvo planejado</label>
+<strong>500 pontos</strong>
+</div>
+<div>
+<label>Quantidade</label>
+<strong>1 contrato</strong>
+</div>
+<div>
+<label>Risco bruto estimado</label>
+<strong>R$ 50,00</strong>
+</div>
+</div>
+<p class="notice">Referência para 1 contrato WIN. Custos, slippage e oscilações podem aumentar a perda. Stop não garante limite máximo de prejuízo.</p>
+</div>
+
+<div class="notice">
+VERSÃO INICIAL — DADOS MANUAIS<br>
+Os sinais são critérios experimentais, não garantem resultados nem substituem sua avaliação.
+</div>
+</div>
+
+<script>
+function valor(id){
+ return Number(document.getElementById(id).value);
+}
+function analisar(){
+ const ids=["preco","mm9","mm30","mm200","vwap","rsi","volume","volmedio"];
+ const faltando=ids.some(id=>document.getElementById(id).value.trim()==="");
+ const sinal=document.getElementById("sinal");
+ const explicacao=document.getElementById("explicacao");
+ const horario=document.getElementById("horario");
+
+ if(faltando){
+  sinal.textContent="AGUARDAR";
+  sinal.className="signal wait";
+  explicacao.textContent="Preencha todos os campos antes de analisar.";
+  horario.textContent="";
+  return;
+ }
+
+ const preco=valor("preco"), mm9=valor("mm9"), mm30=valor("mm30");
+ const mm200=valor("mm200"), vwap=valor("vwap"), rsi=valor("rsi");
+ const volume=valor("volume"), volmedio=valor("volmedio");
+
+ if(!ids.every(id=>Number.isFinite(valor(id))) ||
+    preco<=0 || mm9<=0 || mm30<=0 || mm200<=0 || vwap<=0 ||
+    rsi<0 || rsi>100 || volume<0 || volmedio<=0){
+  sinal.textContent="AGUARDAR";
+  sinal.className="signal wait";
+  explicacao.textContent="Confira os valores informados. RSI deve estar entre 0 e 100 e o volume médio deve ser maior que zero.";
+  horario.textContent="";
+  return;
+ }
+
+ const compra=mm9>mm30 && preco>vwap && preco>mm200 &&
+              rsi>=50 && rsi<=70 && volume>=volmedio;
+
+ const venda=mm9<mm30 && preco<vwap && preco<mm200 &&
+             rsi>=30 && rsi<50 && volume>=volmedio;
+
+ if(compra){
+  sinal.textContent="COMPRA";
+  sinal.className="signal buy";
+  explicacao.textContent="Condições compradoras alinhadas: MM9 acima da MM30, preço acima da VWAP e MM200, RSI em faixa de força e volume confirmando. Avalie o candle fechado antes de decidir.";
+ }else if(venda){
+  sinal.textContent="VENDA";
+  sinal.className="signal sell";
+  explicacao.textContent="Condições vendedoras alinhadas: MM9 abaixo da MM30, preço abaixo da VWAP e MM200, RSI em faixa de fraqueza e volume confirmando. Avalie o candle fechado antes de decidir.";
+ }else{
+  sinal.textContent="AGUARDAR";
+  sinal.className="signal wait";
+  explicacao.textContent="As condições não estão todas alinhadas. Evite antecipar a entrada. Aguarde um novo candle e reavalie.";
+ }
+ horario.textContent="Análise realizada em: "+new Date().toLocaleString("pt-BR");
+}
+</script>
+</body>
+</html>
