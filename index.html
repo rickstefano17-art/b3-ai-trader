@@ -5,444 +5,248 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
-<title>B3 AI TRADER 4.0</title>
+<title>B3 AI TRADER 5.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif;padding:15px}
-.container{max-width:620px;margin:auto}
-header{text-align:center;padding:22px 8px}
-h1{font-size:27px;letter-spacing:2px;margin:0}
-h1 span{color:#e0b34f}
-.subtitle{color:#888;font-size:11px;margin-top:9px}
-.card{background:#151515;border:1px solid #292929;border-radius:15px;padding:18px;margin-bottom:15px}
-h2{font-size:14px;margin:0 0 16px;color:#e0b34f}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.field{margin-bottom:13px}
-label{display:block;color:#aaa;font-size:12px;margin-bottom:7px}
-input{width:100%;background:#090909;border:1px solid #353535;border-radius:9px;padding:13px;color:white;font-size:16px}
-input:focus{border-color:#e0b34f;outline:none}
-.check{display:flex;align-items:center;gap:10px;background:#202020;padding:13px;border-radius:9px;margin:12px 0}
-.check input{width:20px;height:20px;accent-color:#e0b34f}
-.check label{margin:0;color:#eee;font-size:13px}
-button{width:100%;padding:15px;border:0;border-radius:10px;background:#e0b34f;color:#111;font-weight:bold;font-size:14px;cursor:pointer}
-button.secondary{background:#292929;color:#eee;margin-top:10px}
-.result{text-align:center;padding:22px 12px}
-.signal{font-size:29px;font-weight:bold;margin:10px 0}
-.wait{color:#e0b34f}
-.buy{color:#36d98a}
-.sell{color:#ff6262}
-.score{font-size:34px;font-weight:bold;margin:10px 0}
-.explanation{font-size:13px;color:#bbb;line-height:1.6;margin-top:12px}
-.status{font-size:11px;color:#888;margin-top:10px}
-.trend{text-align:center;font-size:18px;font-weight:bold;margin:10px 0}
-.bar{height:10px;background:#292929;border-radius:10px;overflow:hidden;margin:10px 0}
-.bar div{height:100%;width:0%;background:#e0b34f;transition:width .3s}
-.meter{display:flex;align-items:center;gap:9px;margin:12px 0}
-.meter span{font-size:12px;width:85px;color:#bbb}
-.meter strong{font-size:12px;width:35px;text-align:right}
-.meter .bar{flex:1;margin:0}
-.indicator{padding:10px;background:#202020;border-radius:8px;margin:7px 0;font-size:12px;color:#ddd;line-height:1.5}
-.good{border-left:3px solid #36d98a}
-.bad{border-left:3px solid #ff6262}
-.neutral{border-left:3px solid #e0b34f}
-.alert{display:none;padding:13px;border-radius:9px;background:#282018;color:#e0b34f;font-size:12px;line-height:1.5;margin-top:12px}
-.history-item{padding:12px;background:#202020;border-radius:9px;margin:9px 0;font-size:12px;line-height:1.6}
-.history-item strong{font-size:14px}
-.history-empty{font-size:12px;color:#888;text-align:center}
-.risk{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.risk strong{font-size:15px}
-.notice{font-size:11px;color:#888;line-height:1.6;text-align:center;padding:8px}
-@media(max-width:380px){.grid{grid-template-columns:1fr}}
+body{margin:0;background:#090909;color:#eee;font-family:Arial,sans-serif;padding:16px}
+.container{max-width:850px;margin:auto}
+header{text-align:center;padding:20px 0}
+h1{font-size:27px;letter-spacing:1px;margin:0;color:#fff}
+h1 span{color:#e50914}
+.subtitle{color:#888;font-size:12px;margin-top:8px}
+.card{background:#151515;border:1px solid #292929;border-radius:13px;padding:17px;margin:14px 0}
+h2{font-size:17px;margin:0 0 15px;color:#fff}
+h3{font-size:14px;color:#ccc;margin:15px 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+label{display:block;font-size:12px;color:#aaa;margin-bottom:5px}
+input,select{width:100%;padding:12px;background:#090909;border:1px solid #383838;border-radius:8px;color:#fff;font-size:15px}
+button{width:100%;padding:14px;border:0;border-radius:8px;background:#e50914;color:white;font-weight:bold;font-size:14px;margin-top:12px;cursor:pointer}
+button.secondary{background:#292929}
+button.danger{background:#64151a}
+.check{display:flex;align-items:center;gap:9px;margin-top:14px;color:#ddd;font-size:13px}
+.check input{width:auto}
+.result{text-align:center;padding:18px;border-radius:10px;background:#090909;border:1px solid #333;margin-top:14px}
+.signal{font-size:27px;font-weight:bold;margin:8px}
+.buy{color:#20d878}.sell{color:#ff5151}.wait{color:#f0bd48}
+.muted{color:#888;font-size:12px;line-height:1.5}
+.bar{height:9px;background:#333;border-radius:10px;overflow:hidden;margin:7px 0 13px}
+.fill{height:100%;width:0%;background:#20d878}
+.fill.sellfill{background:#ff5151}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#090909;border:1px solid #292929;padding:13px;border-radius:9px}
+.stat small{color:#888;display:block;font-size:11px}
+.stat strong{font-size:20px;display:block;margin-top:6px}
+.item{padding:11px 0;border-bottom:1px solid #292929;font-size:13px;line-height:1.6}
+.item:last-child{border:0}
+.positive{color:#20d878}.negative{color:#ff5151}
+.alert{padding:12px;border-radius:8px;background:#242016;color:#f0bd48;font-size:13px;margin-top:12px}
+@media(max-width:480px){body{padding:10px}.grid{gap:8px}.card{padding:13px}}
 </style>
 </head>
 <body>
 <div class="container">
-
 <header>
-<h1>B3 <span>AI</span> TRADER</h1>
-<div class="subtitle">VERSÃO 4.0 • INTELIGÊNCIA DE MERCADO • WIN 5 MIN</div>
+<h1>B3 AI <span>TRADER</span></h1>
+<div class="subtitle">PAINEL DE ANÁLISE • MINI ÍNDICE WIN • VERSÃO 5.0</div>
 </header>
 
 <div class="card">
-<h2>01 — DADOS DO MERCADO</h2>
-
-<div class="field">
-<label>Abertura do candle de 5 minutos</label>
-<input id="abertura" type="number" step="any" placeholder="Preço de abertura">
-</div>
-<div class="field">
-<label>Fechamento do candle</label>
-<input id="preco" type="number" step="any" placeholder="Preço de fechamento">
-</div>
-
+<h2>📊 Análise do mercado</h2>
 <div class="grid">
-<div class="field">
-<label>Média móvel 9</label>
-<input id="mm9" type="number" step="any" placeholder="MM9">
+<div><label>Abertura do candle</label><input id="abertura" type="number" step="any" placeholder="Ex.: 135000"></div>
+<div><label>Fechamento do candle</label><input id="fechamento" type="number" step="any" placeholder="Ex.: 135100"></div>
+<div><label>Média móvel 9</label><input id="mm9" type="number" step="any"></div>
+<div><label>Média móvel 30</label><input id="mm30" type="number" step="any"></div>
+<div><label>Média móvel 200</label><input id="mm200" type="number" step="any"></div>
+<div><label>VWAP</label><input id="vwap" type="number" step="any"></div>
+<div><label>RSI / IFR</label><input id="rsi" type="number" step="any" placeholder="0 a 100"></div>
+<div><label>Volume atual</label><input id="volume" type="number" step="any"></div>
+<div><label>Volume médio</label><input id="volmedio" type="number" step="any"></div>
 </div>
-<div class="field">
-<label>Média móvel 30</label>
-<input id="mm30" type="number" step="any" placeholder="MM30">
-</div>
-<div class="field">
-<label>Média móvel 200</label>
-<input id="mm200" type="number" step="any" placeholder="MM200">
-</div>
-<div class="field">
-<label>VWAP</label>
-<input id="vwap" type="number" step="any" placeholder="VWAP">
-</div>
-<div class="field">
-<label>RSI / IFR (14)</label>
-<input id="rsi" type="number" step="any" min="0" max="100" placeholder="RSI">
-</div>
-<div class="field">
-<label>Volume do candle</label>
-<input id="volume" type="number" step="any" min="0" placeholder="Volume">
-</div>
-</div>
-
-<div class="field">
-<label>Volume médio de referência</label>
-<input id="volmedio" type="number" step="any" min="0" placeholder="Volume médio">
-</div>
-
-<div class="check">
-<input type="checkbox" id="fechado">
-<label for="fechado">Confirmo que o candle de 5 minutos fechou.</label>
-</div>
-
+<label class="check"><input type="checkbox" id="candleFechado"> Candle de 5 minutos já fechado</label>
 <button onclick="analisar()">ANALISAR MERCADO</button>
-</div>
-
-<div class="card result">
-<h2>02 — SINAL DO MERCADO</h2>
+<div class="result">
+<div class="muted">INDICAÇÃO ATUAL</div>
 <div id="sinal" class="signal wait">AGUARDAR</div>
-<div id="explicacao" class="explanation">Aguardando dados do mercado.</div>
-<div id="alerta" class="alert"></div>
-<div id="horario" class="status"></div>
+<div id="motivo" class="muted">Preencha os dados para iniciar a análise.</div>
+</div>
+<div id="alerta" class="alert">Aguardando a primeira análise.</div>
 </div>
 
 <div class="card">
-<h2>03 — INTELIGÊNCIA DE MERCADO</h2>
-<label>Condição identificada</label>
-<div id="tendencia" class="trend">Aguardando análise</div>
-<label>Alinhamento dos indicadores</label>
-<div id="pontuacao" class="score">--/100</div>
-<div class="bar"><div id="barra"></div></div>
-<div id="qualidade" class="status">A pontuação aparecerá após a análise.</div>
+<h2>⚖️ Força do mercado</h2>
+<div class="muted">Força compradora</div>
+<div class="bar"><div id="barraCompra" class="fill"></div></div>
+<div class="muted">Força vendedora</div>
+<div class="bar"><div id="barraVenda" class="fill sellfill"></div></div>
+<div class="statgrid">
+<div class="stat"><small>PONTUAÇÃO COMPRA</small><strong id="pCompra">0/100</strong></div>
+<div class="stat"><small>PONTUAÇÃO VENDA</small><strong id="pVenda">0/100</strong></div>
+</div>
+<p id="tendencia" class="muted">Tendência ainda não calculada.</p>
 </div>
 
 <div class="card">
-<h2>04 — PAINEL DE OPORTUNIDADES</h2>
-
-<div class="meter">
-<span>Compradora</span>
-<div class="bar"><div id="barraCompra"></div></div>
-<strong id="forcaCompra">--</strong>
+<h2>📝 Registrar operação manual</h2>
+<p class="muted">Registre aqui uma operação que você já realizou. O painel não envia ordens à corretora.</p>
+<div class="grid">
+<div><label>Direção</label><select id="direcao"><option value="COMPRA">COMPRA</option><option value="VENDA">VENDA</option></select></div>
+<div><label>Quantidade de contratos</label><input id="contratos" type="number" min="1" step="1" value="1"></div>
+<div><label>Preço de entrada</label><input id="entrada" type="number" step="any" placeholder="Preço"></div>
+<div><label>Preço de saída</label><input id="saida" type="number" step="any" placeholder="Preço"></div>
 </div>
-
-<div class="meter">
-<span>Vendedora</span>
-<div class="bar"><div id="barraVenda"></div></div>
-<strong id="forcaVenda">--</strong>
-</div>
-
-<div id="detalhes">
-<div class="history-empty">Aguardando análise dos indicadores.</div>
-</div>
+<button onclick="registrarOperacao()">REGISTRAR OPERAÇÃO ENCERRADA</button>
+<div id="resultadoOperacao" class="muted"></div>
 </div>
 
 <div class="card">
-<h2>05 — HISTÓRICO DE SINAIS</h2>
-<div id="historico">
-<div class="history-empty">Nenhuma análise registrada.</div>
+<h2>📈 Resumo do dia</h2>
+<div class="statgrid">
+<div class="stat"><small>OPERAÇÕES</small><strong id="totalOps">0</strong></div>
+<div class="stat"><small>RESULTADO EM REAIS</small><strong id="totalReais">R$ 0,00</strong></div>
+<div class="stat"><small>RESULTADO EM PONTOS</small><strong id="totalPontos">0</strong></div>
+<div class="stat"><small>OPERAÇÕES POSITIVAS</small><strong id="positivas">0</strong></div>
 </div>
-<button class="secondary" onclick="limparHistorico()">LIMPAR HISTÓRICO</button>
+<p class="muted">Estimativa bruta: R$ 0,20 por ponto por contrato. Não inclui taxas, corretagem ou slippage.</p>
 </div>
 
 <div class="card">
-<h2>06 — GERENCIAMENTO DE RISCO</h2>
-<div class="risk">
-<div><label>Stop planejado</label><strong>250 pontos</strong></div>
-<div><label>Alvo planejado</label><strong>500 pontos</strong></div>
-<div><label>Contratos de referência</label><strong>1 WIN</strong></div>
-<div><label>Risco bruto estimado</label><strong>R$ 50,00</strong></div>
-</div>
-<p class="notice">
-Sinais ilimitados e entradas manuais. Stop não garante perda máxima; custos e slippage podem aumentar o prejuízo.
-</p>
+<h2>📚 Histórico de operações</h2>
+<div id="historicoOps" class="muted">Nenhuma operação registrada.</div>
 </div>
 
-<div class="notice">
-B3 AI TRADER 4.0 — DADOS MANUAIS.<br>
-Detector de lateralização preliminar. Pontuações são critérios experimentais, não probabilidades de lucro.
-Não existe conexão automática com o Profit nesta versão.
+<div class="card">
+<h2>🕒 Histórico de análises</h2>
+<div id="historicoAnalises" class="muted">Nenhuma análise registrada nesta versão.</div>
 </div>
 
+<div class="card">
+<h2>⚙️ Gerenciamento de risco</h2>
+<div class="statgrid">
+<div class="stat"><small>STOP DE REFERÊNCIA</small><strong>250 pontos</strong></div>
+<div class="stat"><small>ALVO DE REFERÊNCIA</small><strong>500 pontos</strong></div>
+</div>
+<p class="muted">Referência para 1 contrato: risco bruto de R$ 50 e alvo bruto de R$ 100. Os valores reais podem variar por custos e slippage. O stop não garante limite máximo de perda.</p>
+</div>
+
+<p class="muted" style="text-align:center;padding:12px">B3 AI TRADER 5.0 • Ferramenta experimental de apoio à análise. Não é recomendação financeira nem garantia de resultado.</p>
 </div>
 
 <script>
-const CHAVE="b3_ai_trader_historico_v4";
-const CHAVE_SINAL="b3_ai_trader_ultimo_sinal_v4";
+const chaveOps="b3_ai_trader_operacoes_v5";
+const chaveAnalises="b3_ai_trader_historico_v5";
+const chaveSinal="b3_ai_trader_ultimo_sinal_v5";
 
-function valor(id){
- return Number(document.getElementById(id).value);
+function ler(chave){
+ try{return JSON.parse(localStorage.getItem(chave)||"[]")}catch(e){return []}
 }
-
-function mostrarHistorico(){
- const area=document.getElementById("historico");
- let lista=[];
- try{
-  lista=JSON.parse(localStorage.getItem(CHAVE)||"[]");
- }catch(e){lista=[];}
-
- area.innerHTML="";
- if(!lista.length){
-  area.innerHTML='<div class="history-empty">Nenhuma análise registrada.</div>';
-  return;
- }
-
- lista.forEach(item=>{
-  const div=document.createElement("div");
-  div.className="history-item";
-  const titulo=document.createElement("strong");
-  titulo.textContent=item.sinal+" — "+item.pontos+"/100";
-  const linha=document.createElement("div");
-  linha.textContent=item.data+" | "+item.tendencia;
-  const preco=document.createElement("div");
-  preco.textContent="Preço analisado: "+item.preco;
-  div.append(titulo,linha,preco);
-  area.appendChild(div);
- });
-}
-
-function salvarHistorico(item){
- try{
-  let lista=JSON.parse(localStorage.getItem(CHAVE)||"[]");
-  lista.unshift(item);
-  localStorage.setItem(CHAVE,JSON.stringify(lista.slice(0,50)));
-  mostrarHistorico();
- }catch(e){
-  document.getElementById("alerta").style.display="block";
-  document.getElementById("alerta").textContent="Não foi possível salvar o histórico neste navegador.";
- }
-}
-
-function limparHistorico(){
- if(!confirm("Deseja apagar todo o histórico de análises?"))return;
- localStorage.removeItem(CHAVE);
- mostrarHistorico();
-}
+function salvar(chave,dados){localStorage.setItem(chave,JSON.stringify(dados))}
+function valor(id){return Number(document.getElementById(id).value)}
+function dinheiro(n){return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
 
 function analisar(){
- const ids=["abertura","preco","mm9","mm30","mm200","vwap","rsi","volume","volmedio"];
- const sinal=document.getElementById("sinal");
- const explicacao=document.getElementById("explicacao");
- const alerta=document.getElementById("alerta");
- const detalhes=document.getElementById("detalhes");
-
- function aguardar(msg){
-  sinal.textContent="AGUARDAR";
-  sinal.className="signal wait";
-  explicacao.textContent=msg;
-  document.getElementById("horario").textContent="";
-  document.getElementById("tendencia").textContent="Análise incompleta";
-  document.getElementById("pontuacao").textContent="--/100";
-  document.getElementById("qualidade").textContent="Confira os dados.";
-  document.getElementById("barra").style.width="0%";
-  document.getElementById("barraCompra").style.width="0%";
-  document.getElementById("barraVenda").style.width="0%";
-  document.getElementById("forcaCompra").textContent="--";
-  document.getElementById("forcaVenda").textContent="--";
-  detalhes.innerHTML='<div class="history-empty">'+msg+'</div>';
-  alerta.style.display="none";
+ const ids=["abertura","fechamento","mm9","mm30","mm200","vwap","rsi","volume","volmedio"];
+ if(ids.some(id=>document.getElementById(id).value==="")){
+  alert("Preencha todos os campos da análise.");return;
  }
-
- if(ids.some(id=>document.getElementById(id).value.trim()==="")){
-  aguardar("Preencha todos os campos antes de analisar.");
-  return;
+ if(!document.getElementById("candleFechado").checked){
+  alert("Marque a confirmação de candle fechado antes de analisar.");return;
  }
-
- if(!document.getElementById("fechado").checked){
-  aguardar("Confirme o fechamento do candle de 5 minutos antes de analisar.");
-  return;
+ const [ab,fe,mm9,mm30,mm200,vwap,rsi,vol,volmed]=ids.map(valor);
+ if(rsi<0||rsi>100||vol<0||volmed<=0){
+  alert("Confira o RSI e os volumes informados.");return;
  }
-
- const abertura=valor("abertura"), preco=valor("preco");
- const mm9=valor("mm9"), mm30=valor("mm30");
- const mm200=valor("mm200"), vwap=valor("vwap");
- const rsi=valor("rsi"), volume=valor("volume");
- const volmedio=valor("volmedio");
-
- if(!ids.every(id=>Number.isFinite(valor(id)))||
- abertura<=0||preco<=0||mm9<=0||mm30<=0||
- mm200<=0||vwap<=0||rsi<0||rsi>100||
- volume<0||volmedio<=0){
-  aguardar("Confira os valores. Preços positivos, RSI entre 0 e 100 e volume médio maior que zero.");
-  return;
- }
-
- alerta.style.display="none";
-
- let compra=0,venda=0;
- let observacoes=[];
-
  const alta=mm9>mm30&&mm30>mm200;
  const baixa=mm9<mm30&&mm30<mm200;
- const altaParcial=mm9>mm30;
- const baixaParcial=mm9<mm30;
+ let compra=0,venda=0;
+ if(alta)compra+=25;
+ if(fe>vwap)compra+=20;
+ if(fe>mm200)compra+=10;
+ if(rsi>=50&&rsi<=70)compra+=15;
+ if(fe>ab)compra+=15;
+ if(vol>=volmed)compra+=15;
 
- let condicao="MÉDIAS MISTAS";
+ if(baixa)venda+=25;
+ if(fe<vwap)venda+=20;
+ if(fe<mm200)venda+=10;
+ if(rsi>=30&&rsi<50)venda+=15;
+ if(fe<ab)venda+=15;
+ if(vol>=volmed)venda+=15;
 
- if(alta)condicao="TENDÊNCIA DE ALTA";
- else if(baixa)condicao="TENDÊNCIA DE BAIXA";
- else if(mm9===mm30||mm30===mm200||mm9===mm200)
-  condicao="MÉDIAS SOBREPOSTAS";
+ let sinal="AGUARDAR",motivo="Não há alinhamento suficiente. Aguardar é a indicação atual.";
+ if(alta&&compra>=80&&compra>venda)sinal="COMPRA";
+ else if(baixa&&venda>=80&&venda>compra)sinal="VENDA";
 
- if(alta){
-  compra+=25;
-  observacoes.push(["good","Médias alinhadas para alta."]);
- }else if(baixa){
-  venda+=25;
-  observacoes.push(["good","Médias alinhadas para baixa."]);
- }else{
-  observacoes.push(["bad","Médias sem alinhamento completo: possível lateralização ou transição."]);
- }
+ if(sinal==="COMPRA")motivo="Tendência de alta e critérios compradores alinhados.";
+ if(sinal==="VENDA")motivo="Tendência de baixa e critérios vendedores alinhados.";
+ if(!alta&&!baixa)motivo="Médias sobrepostas ou sem alinhamento completo. Aguardar.";
 
- if(altaParcial&&!alta&&!baixa){
-  compra+=12;
-  observacoes.push(["neutral","MM9 acima da MM30, mas MM30 não confirma a MM200."]);
- }
-
- if(baixaParcial&&!baixa&&!alta){
-  venda+=12;
-  observacoes.push(["neutral","MM9 abaixo da MM30, mas MM30 não confirma a MM200."]);
- }
-
- if(preco>vwap){
-  compra+=20;
-  observacoes.push(["good","Preço acima da VWAP."]);
- }else if(preco<vwap){
-  venda+=20;
-  observacoes.push(["good","Preço abaixo da VWAP."]);
- }else{
-  observacoes.push(["neutral","Preço sobre a VWAP."]);
- }
-
- if(preco>mm200){
-  compra+=10;
-  observacoes.push(["good","Preço acima da MM200."]);
- }else if(preco<mm200){
-  venda+=10;
-  observacoes.push(["good","Preço abaixo da MM200."]);
- }
-
- if(rsi>=50&&rsi<=70){
-  compra+=15;
-  observacoes.push(["good","RSI em faixa de força compradora."]);
- }else if(rsi>=30&&rsi<50){
-  venda+=15;
-  observacoes.push(["good","RSI em faixa de fraqueza compradora."]);
- }else if(rsi>70){
-  observacoes.push(["bad","RSI acima de 70: atenção a possível esticamento."]);
- }else{
-  observacoes.push(["bad","RSI abaixo de 30: atenção a possível esticamento."]);
- }
-
- if(preco>abertura){
-  compra+=15;
-  observacoes.push(["good","Candle comprador."]);
- }else if(preco<abertura){
-  venda+=15;
-  observacoes.push(["good","Candle vendedor."]);
- }else{
-  observacoes.push(["neutral","Candle sem variação."]);
- }
-
- if(volume>=volmedio){
-  compra+=15;
-  venda+=15;
-  observacoes.push(["good","Volume igual ou acima da média."]);
- }else{
-  observacoes.push(["bad","Volume abaixo da média."]);
- }
-
- const lateral=!alta&&!baixa;
- if(lateral){
-  observacoes.push(["bad","ALERTA: médias sem sequência direcional. Não classificar como tendência forte."]);
- }
-
- let resultado="AGUARDAR";
- if(!lateral&&compra>=80&&compra>venda){
-  resultado="COMPRA";
- }else if(!lateral&&venda>=80&&venda>compra){
-  resultado="VENDA";
- }
-
- const pontos=Math.max(compra,venda);
- sinal.textContent=resultado;
- sinal.className="signal "+(resultado==="COMPRA"?"buy":resultado==="VENDA"?"sell":"wait");
-
- document.getElementById("tendencia").textContent=condicao;
- document.getElementById("pontuacao").textContent=pontos+"/100";
- document.getElementById("barra").style.width=pontos+"%";
+ const el=document.getElementById("sinal");
+ el.textContent=sinal;
+ el.className="signal "+(sinal==="COMPRA"?"buy":sinal==="VENDA"?"sell":"wait");
+ document.getElementById("motivo").textContent=motivo;
+ document.getElementById("pCompra").textContent=compra+"/100";
+ document.getElementById("pVenda").textContent=venda+"/100";
  document.getElementById("barraCompra").style.width=compra+"%";
  document.getElementById("barraVenda").style.width=venda+"%";
- document.getElementById("forcaCompra").textContent=compra;
- document.getElementById("forcaVenda").textContent=venda;
+ document.getElementById("tendencia").textContent=alta?"Tendência identificada: ALTA":baixa?"Tendência identificada: BAIXA":"Tendência: MÉDIAS SOBREPOSTAS / SEM ALINHAMENTO";
 
- document.getElementById("qualidade").textContent=
- pontos>=80?"Alinhamento elevado dos critérios.":
- pontos>=60?"Alinhamento parcial dos critérios.":
- "Alinhamento baixo dos critérios.";
+ const anterior=localStorage.getItem(chaveSinal);
+ document.getElementById("alerta").textContent=!anterior?
+ "Primeira análise registrada. Os próximos resultados serão comparados com este sinal.":
+ anterior!==sinal?"NOVO SINAL: o resultado mudou de "+anterior+" para "+sinal+".":
+ "O sinal permanece em "+sinal+".";
+ localStorage.setItem(chaveSinal,sinal);
 
- if(resultado==="COMPRA"){
-  explicacao.textContent="Condições alinhadas para compra. Avalie o contexto e decida manualmente.";
- }else if(resultado==="VENDA"){
-  explicacao.textContent="Condições alinhadas para venda. Avalie o contexto e decida manualmente.";
- }else{
-  explicacao.textContent="Não há alinhamento suficiente. Aguardar é a indicação atual.";
- }
-
- detalhes.innerHTML="";
- observacoes.forEach(obs=>{
-  const div=document.createElement("div");
-  div.className="indicator "+obs[0];
-  div.textContent=obs[1];
-  detalhes.appendChild(div);
- });
-
- const agora=new Date();
- const data=agora.toLocaleString("pt-BR");
- document.getElementById("horario").textContent="Análise realizada em: "+data;
-
- let anterior=null;
- try{anterior=localStorage.getItem(CHAVE_SINAL);}catch(e){}
-
- if(anterior!==null&&anterior!==resultado){
-  alerta.textContent="NOVO SINAL: o resultado mudou de "+anterior+" para "+resultado+". Confira os indicadores.";
-  alerta.style.display="block";
- }else if(anterior===null){
-  alerta.textContent="Primeira análise registrada. Os próximos resultados serão comparados com este sinal.";
-  alerta.style.display="block";
- }else{
-  alerta.textContent="O sinal permanece em "+resultado+". Nenhuma mudança de sinal detectada.";
-  alerta.style.display="block";
- }
-
- try{localStorage.setItem(CHAVE_SINAL,resultado);}catch(e){}
-
- salvarHistorico({
-  sinal:resultado,
-  pontos:pontos,
-  tendencia:condicao,
-  preco:preco,
-  data:data
- });
+ const lista=ler(chaveAnalises);
+ lista.unshift({data:new Date().toLocaleString("pt-BR"),sinal,compra,venda,preco:fe});
+ salvar(chaveAnalises,lista.slice(0,50));
+ mostrarAnalises();
 }
 
-mostrarHistorico();
+function registrarOperacao(){
+ const direcao=document.getElementById("direcao").value;
+ const contratos=Number(document.getElementById("contratos").value);
+ const entrada=valor("entrada"),saida=valor("saida");
+ if(!document.getElementById("entrada").value||!document.getElementById("saida").value||contratos<1||!Number.isInteger(contratos)){
+  alert("Informe entrada, saída e quantidade válida de contratos.");return;
+ }
+ const pontos=(direcao==="COMPRA"?saida-entrada:entrada-saida);
+ const reais=pontos*0.20*contratos;
+ const op={direcao,contratos,entrada,saida,pontos,reais,data:new Date().toLocaleString("pt-BR"),dia:new Date().toLocaleDateString("pt-BR")};
+ const lista=ler(chaveOps);
+ lista.unshift(op);
+ salvar(chaveOps,lista);
+ document.getElementById("resultadoOperacao").textContent="Operação registrada: "+(pontos>=0?"resultado positivo de ":"resultado negativo de ")+pontos.toFixed(0)+" pontos ("+dinheiro(reais)+"), antes dos custos.";
+ document.getElementById("entrada").value="";
+ document.getElementById("saida").value="";
+ atualizarOperacoes();
+}
+
+function atualizarOperacoes(){
+ const lista=ler(chaveOps);
+ const hoje=new Date().toLocaleDateString("pt-BR");
+ const doDia=lista.filter(o=>o.dia===hoje);
+ const pontos=doDia.reduce((s,o)=>s+o.pontos*o.contratos,0);
+ const reais=doDia.reduce((s,o)=>s+o.reais,0);
+ document.getElementById("totalOps").textContent=doDia.length;
+ document.getElementById("totalReais").textContent=dinheiro(reais);
+ document.getElementById("totalPontos").textContent=pontos.toFixed(0);
+ document.getElementById("totalReais").className=reais>=0?"positive":"negative";
+ document.getElementById("positivas").textContent=doDia.filter(o=>o.reais>0).length;
+ document.getElementById("historicoOps").innerHTML=lista.length?lista.map(o=>
+ `<div class="item"><b>${o.direcao}</b> • ${o.contratos} contrato(s)<br>Entrada: ${o.entrada} | Saída: ${o.saida}<br>Resultado: <b class="${o.reais>=0?"positive":"negative"}">${o.pontos.toFixed(0)} pontos • ${dinheiro(o.reais)}</b><br><span class="muted">${o.data}</span></div>`
+ ).join(""):"Nenhuma operação registrada.";
+}
+
+function mostrarAnalises(){
+ const lista=ler(chaveAnalises);
+ document.getElementById("historicoAnalises").innerHTML=lista.length?lista.map(a=>
+ `<div class="item"><b>${a.sinal}</b> • Compra ${a.compra}/100 • Venda ${a.venda}/100<br>Preço: ${a.preco}<br><span class="muted">${a.data}</span></div>`
+ ).join(""):"Nenhuma análise registrada nesta versão.";
+}
+atualizarOperacoes();
+mostrarAnalises();
 </script>
 </body>
 </html>
